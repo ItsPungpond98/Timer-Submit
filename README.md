@@ -25,7 +25,7 @@ function time:time/timer
 1. The `hscalc, big_multiply, big_add` objectives are reserved
 2. Run the following command:
 ```mcfunction
-function timesub/gen {"v": #version, "map_id": #map_id}
+function time:timesub/gen {"v": #version, "map_id": #map_id}
 ```
 - `#version` is the time submission link version
 - `#map_id` is the unique number id of a map.
