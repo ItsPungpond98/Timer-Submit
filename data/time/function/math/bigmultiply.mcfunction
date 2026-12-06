@@ -40,19 +40,22 @@ scoreboard players operation rl big_multiply = al big_multiply
 scoreboard players operation rl big_multiply *= bl big_multiply
 
 #Carry Overs
-scoreboard players operation rtemp big_multiply = rm big_multiply
-scoreboard players operation rtemp big_multiply /= 10^4 big_multiply
-scoreboard players operation rh big_multiply += rtemp big_multiply
-
-scoreboard players operation rtemp big_multiply = rl big_multiply
-scoreboard players operation rtemp big_multiply /= 10^8 big_multiply
-scoreboard players operation rh big_multiply += rtemp big_multiply
-
+# 1. Carry from rl into rm first
 scoreboard players operation rtemp big_multiply = rl big_multiply
 scoreboard players operation rtemp big_multiply /= 10^4 big_multiply
 scoreboard players operation rm big_multiply += rtemp big_multiply
 
-#Keep only 4 Digits
+# 2. Carry from rl into rh (for values >= 10^8)
+scoreboard players operation rtemp big_multiply = rl big_multiply
+scoreboard players operation rtemp big_multiply /= 10^8 big_multiply
+scoreboard players operation rh big_multiply += rtemp big_multiply
+
+# 3. Now carry overflow from the updated rm into rh
+scoreboard players operation rtemp big_multiply = rm big_multiply
+scoreboard players operation rtemp big_multiply /= 10^4 big_multiply
+scoreboard players operation rh big_multiply += rtemp big_multiply
+
+# 4. Keep only 4 Digits
 scoreboard players operation rm big_multiply %= 10^4 big_multiply
 scoreboard players operation rl big_multiply %= 10^4 big_multiply
 
@@ -66,7 +69,7 @@ scoreboard players operation rhigh big_multiply = rh big_multiply
 #Store Results
 execute store result storage timer:timesub BigMultiply.rhigh int 1 run scoreboard players get rhigh big_multiply
 execute store result storage timer:timesub BigMultiply.rlow int 1 run scoreboard players get rlow big_multiply
-#tellraw @a [{score:{name:"A", objective:"big_multiply"}, color:"white"}," x ", {score:{name:"B", objective:"big_multiply"}}, " = ", {storage:"timer:timesub", nbt:"BigMultiply.rhigh"}, {storage:"timer:timesub", nbt:"BigMultiply.rlow"}]
+#tellraw @a [{score:{name:"A", objective:"big_multiply"}, color:"white"}," x ", {score:{name:"B", objective:"big_multiply"}}, " = ", {storage:"timer:timesub", nbt:"BigMultiply.rhigh"}, "x10^8 ", {storage:"timer:timesub", nbt:"BigMultiply.rlow"}]
 
 #Reset Everthing
 scoreboard objectives remove big_multiply

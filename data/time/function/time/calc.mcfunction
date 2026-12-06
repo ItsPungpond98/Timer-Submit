@@ -45,9 +45,3 @@ execute store result storage timer:timervalue ts int 1 run scoreboard players ge
 execute store result storage timer:timervalue s int 1 run scoreboard players get s timer
 execute store result storage timer:timervalue tenth int 1 run scoreboard players get tenth timer
 execute store result storage timer:timervalue ms int 1 run scoreboard players get ms timer
-
-#Test Display
-execute if score ms timer matches 000..009 run title @a actionbar [{storage:"timer:timervalue",nbt:"h"},":",{storage:"timer:timervalue",nbt:"tm"},{storage:"timer:timervalue",nbt:"m"},":",{storage:"timer:timervalue",nbt:"ts"},{storage:"timer:timervalue",nbt:"s"},".00",{storage:"timer:timervalue",nbt:"ms"}]
-execute if score ms timer matches 010..099 run title @a actionbar [{storage:"timer:timervalue",nbt:"h"},":",{storage:"timer:timervalue",nbt:"tm"},{storage:"timer:timervalue",nbt:"m"},":",{storage:"timer:timervalue",nbt:"ts"},{storage:"timer:timervalue",nbt:"s"},".0",{storage:"timer:timervalue",nbt:"ms"}]
-execute if score ms timer matches 100..999 run title @a actionbar [{storage:"timer:timervalue",nbt:"h"},":",{storage:"timer:timervalue",nbt:"tm"},{storage:"timer:timervalue",nbt:"m"},":",{storage:"timer:timervalue",nbt:"ts"},{storage:"timer:timervalue",nbt:"s"},".",{storage:"timer:timervalue",nbt:"ms"}]
-

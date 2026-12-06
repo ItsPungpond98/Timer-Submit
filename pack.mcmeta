@@ -1,7 +1,7 @@
 {
     "pack": {
-        "pack_format": 71,
-        "supported_formats": [61, 100],
+        "pack_format": 121,
+        "supported_formats": [120, 150],
         "description": "This is a datapack!"
     }
 }
