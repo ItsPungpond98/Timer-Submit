@@ -1,6 +1,11 @@
 # Timer Submit Data Pack
 This is ItsPungpond98's datapack for handling timers and generating time submission links.
 
+> [!INFO]
+> This datapack uses the `/stopwatch` command, so
+> - The timer cannot be changed or paused
+> - Everyone shares the same timer
+
 ## How to use it
 ### Reserved Objectives:
 Please do not use these objectives in your maps.<br>
@@ -16,19 +21,21 @@ Please do not modify these storages in your maps.<br>
 ```mcfunction
 function time:time/timer
 ```
-3. Use the data from the storage `timer:timervalue` to do stuff. The digits are provided individually in the storage as json.
-
-> [!WARNING]
-> You can't modify the world border when using the timer!
+3. Use the data from the storage `timer:timervalue` to do stuff as json or pull the data from the timer scoreboard directly.
+4. Run the following command to reset the timer back to zero. (It'll continue to count up from zero.)
+```mcfunction
+function time:time/reset
+```
 
 ## Time Submission Link
 1. The `hscalc, big_multiply, big_add` objectives are reserved
 2. Run the following command:
 ```mcfunction
-function time:timesub/gen {"v": #version, "map_id": #map_id}
+function time:timesub/gen {"v": #version, "map_id": #map_id, "time": #time}
 ```
-- `#version` is the time submission link version
+- `#version` is the time submission link version.
 - `#map_id` is the unique number id of a map.
+- `#time` is the player's time in ms.
 
 > [!IMPORTANT]
 > Times less than 40.0 seconds will be considered an invalid run since the map definitely takes more time to beat than that.
