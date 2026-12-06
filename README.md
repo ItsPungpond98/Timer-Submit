@@ -1,7 +1,8 @@
 # Timer Submit Data Pack
 This is ItsPungpond98's datapack for handling timers and generating time submission links.
 
-> [!INFO]
+> [!NOTE]
+> This datapack uses the `/stopwatch` command, so
 > - The timer cannot be changed or paused
 > - Everyone shares the same timer
 
